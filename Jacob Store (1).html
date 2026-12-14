@@ -1,0 +1,1183 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Jacob Store</title>
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    />
+    <meta
+      name="claude:search"
+      content="Jacob Store is a product and price list for a small neighborhood store. Visitors can search, filter by category and sort items such as biscuits, candy, snacks and canned goods. The owner unlocks it with a PIN to add, edit and delete products and categories. Warm, friendly cards with peso prices, like a digital sari-sari store catalog."
+    />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <style>
+      :root {
+        --bg: #fdf6ec;
+        --card: #fff;
+        --ink: #2b2118;
+        --mute: #7a6a5a;
+        --brand: #0f766e;
+        --brand2: #14b8a6;
+        --accent: #f59e0b;
+        --line: #eadfce;
+        --chip: #fff;
+        --danger: #c2410c;
+        box-sizing: border-box;
+        padding-top: env(safe-area-inset-top, 0px);
+        padding-bottom: env(safe-area-inset-bottom, 0px);
+        color-scheme: light;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root:not([data-theme="light"]) {
+          --bg: #16120e;
+          --card: #221c16;
+          --ink: #f5ece0;
+          --mute: #b3a493;
+          --brand: #2dd4bf;
+          --brand2: #0f766e;
+          --accent: #fbbf24;
+          --line: #3a3026;
+          --chip: #221c16;
+          --danger: #fb923c;
+          color-scheme: dark;
+        }
+      }
+      :root[data-theme="dark"] {
+        --bg: #16120e;
+        --card: #221c16;
+        --ink: #f5ece0;
+        --mute: #b3a493;
+        --brand: #2dd4bf;
+        --brand2: #0f766e;
+        --accent: #fbbf24;
+        --line: #3a3026;
+        --chip: #221c16;
+        --danger: #fb923c;
+        color-scheme: dark;
+      }
+      html {
+        scroll-padding-top: env(safe-area-inset-top, 0px);
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font:
+          16px/1.45 "Segoe UI",
+          system-ui,
+          -apple-system,
+          Roboto,
+          sans-serif;
+      }
+      button,
+      input,
+      select,
+      textarea {
+        font: inherit;
+        color: inherit;
+      }
+      .wrap {
+        max-width: 1000px;
+        margin: 0 auto;
+        padding: 0 16px 40px;
+      }
+      header {
+        background: linear-gradient(135deg, var(--brand), var(--brand2));
+        color: #fff;
+        padding: 28px 16px 36px;
+        border-radius: 0 0 28px 28px;
+        text-align: center;
+      }
+      header h1 {
+        margin: 0;
+        font-size: clamp(28px, 6vw, 40px);
+        letter-spacing: 0.3px;
+      }
+      header p {
+        margin: 4px 0 0;
+        opacity: 0.9;
+      }
+      .stats {
+        display: flex;
+        gap: 8px;
+        justify-content: center;
+        flex-wrap: wrap;
+        margin-top: 14px;
+        font-size: 14px;
+      }
+      .stats span {
+        background: rgba(255, 255, 255, 0.18);
+        padding: 4px 12px;
+        border-radius: 99px;
+      }
+      .bar {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+        margin: -20px 0 14px;
+      }
+      .bar input[type="search"],
+      .bar select {
+        flex: 1 1 200px;
+        padding: 12px 14px;
+        border-radius: 14px;
+        border: 1px solid var(--line);
+        background: var(--card);
+        box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+      }
+      .bar select {
+        flex: 0 0 auto;
+      }
+      .chips {
+        display: flex;
+        gap: 8px;
+        overflow-x: auto;
+        padding: 4px 2px 10px;
+      }
+      .chip {
+        flex: none;
+        border: 1px solid var(--line);
+        background: var(--chip);
+        padding: 7px 14px;
+        border-radius: 99px;
+        cursor: pointer;
+        white-space: nowrap;
+      }
+      .chip.on {
+        background: var(--brand);
+        border-color: var(--brand);
+        color: #fff;
+      }
+      .chip b {
+        opacity: 0.7;
+        font-weight: 600;
+        margin-left: 4px;
+      }
+      .own {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+        margin: 6px 0 14px;
+        padding: 10px;
+        border: 1px dashed var(--brand);
+        border-radius: 14px;
+      }
+      .btn {
+        border: 1px solid var(--line);
+        background: var(--card);
+        padding: 8px 14px;
+        border-radius: 12px;
+        cursor: pointer;
+        margin-bottom: 10px;
+      }
+      .btn.pri {
+        background: var(--brand);
+        border-color: var(--brand);
+        color: #fff;
+      }
+      .btn.del {
+        color: var(--danger);
+      }
+      .btn.sm {
+        padding: 4px 10px;
+        font-size: 14px;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+        gap: 12px;
+      }
+      .card {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        padding: 14px;
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+      }
+      .top {
+        display: flex;
+        justify-content: space-between;
+        gap: 8px;
+        align-items: flex-start;
+      }
+      .card h3 {
+        margin: 0;
+        font-size: 17px;
+      }
+      .price {
+        background: var(--accent);
+        color: #2b2118;
+        font-weight: 700;
+        padding: 3px 10px;
+        border-radius: 99px;
+        white-space: nowrap;
+      }
+      .tag {
+        font-size: 12px;
+        color: var(--brand);
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+      }
+      .desc {
+        color: var(--mute);
+        font-size: 14px;
+        margin: 0;
+      }
+      .acts {
+        display: flex;
+        gap: 6px;
+        margin-top: auto;
+        padding-top: 6px;
+      }
+      .empty {
+        text-align: center;
+        color: var(--mute);
+        padding: 40px 0;
+      }
+      footer {
+        text-align: center;
+        color: var(--mute);
+        font-size: 13px;
+        margin-top: 24px;
+      }
+      .ov {
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.5);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 16px;
+        z-index: 50;
+      }
+      .dlg {
+        background: var(--card);
+        border-radius: 20px;
+        padding: 20px;
+        width: 100%;
+        max-width: 440px;
+        max-height: 90vh;
+        overflow: auto;
+      }
+      .dlg h2 {
+        margin: 0 0 12px;
+        font-size: 20px;
+      }
+      .dlg label {
+        display: block;
+        font-size: 14px;
+        color: var(--mute);
+        margin: 10px 0 4px;
+      }
+      .dlg input,
+      .dlg select,
+      .dlg textarea {
+        width: 100%;
+        padding: 10px 12px;
+        border-radius: 12px;
+        border: 1px solid var(--line);
+        background: var(--bg);
+      }
+      .row {
+        display: flex;
+        gap: 8px;
+        justify-content: flex-end;
+        margin-top: 16px;
+        flex-wrap: wrap;
+      }
+      .crow {
+        display: flex;
+        gap: 6px;
+        margin-bottom: 6px;
+      }
+      .toast {
+        position: fixed;
+        left: 50%;
+        bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+        transform: translateX(-50%);
+        background: var(--ink);
+        color: var(--bg);
+        padding: 10px 18px;
+        border-radius: 99px;
+        z-index: 60;
+        max-width: 90%;
+      }
+      .sheet {
+        display: none;
+      }
+      body.sheeting .sheet {
+        display: block;
+      }
+      body.sheeting .wrap,
+      body.sheeting header {
+        display: none;
+      }
+      .sheet {
+        max-width: 700px;
+        margin: 0 auto;
+        padding: 20px;
+        background: #fff;
+        color: #000;
+      }
+      .sheet h1 {
+        text-align: center;
+        margin: 0;
+      }
+      .sheet h2 {
+        border-bottom: 2px solid #000;
+        margin: 18px 0 6px;
+        font-size: 18px;
+      }
+      .sheet .l {
+        display: flex;
+        justify-content: space-between;
+        border-bottom: 1px dotted #999;
+        padding: 2px 0;
+      }
+      .sheet .noprint {
+        margin-top: 16px;
+        text-align: center;
+        color: #555;
+      }
+      @media print {
+        .noprint {
+          display: none;
+        }
+        body {
+          background: #fff;
+        }
+      }
+      html:root:root:root {
+        --bg: #1a1a19;
+        --card: #262625;
+        --ink: #f3f2ec;
+        --mute: #9b9b94;
+        --brand: #cfdc9f;
+        --brand2: #cfdc9f;
+        --accent: #cfdc9f;
+        --line: rgba(255, 255, 255, 0.12);
+        --chip: transparent;
+        --danger: #f0a37f;
+        color-scheme: dark;
+      }
+      body {
+        font-family: "Plus Jakarta Sans", "Segoe UI", system-ui, sans-serif;
+        background: var(--bg);
+      }
+      header {
+        background: radial-gradient(120% 90% at 15% 0, #3a3f2f 0, #1a1a19 70%);
+        position: relative;
+        overflow: hidden;
+        text-align: left;
+        padding: 56px 22px 70px;
+        border-radius: 0 0 32px 32px;
+      }
+      header::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: repeating-linear-gradient(
+          118deg,
+          transparent 0 46px,
+          rgba(255, 255, 255, 0.055) 46px 88px
+        );
+        pointer-events: none;
+      }
+      header > * {
+        position: relative;
+        max-width: 1000px;
+        margin-left: auto;
+        margin-right: auto;
+      }
+      header h1 {
+        font-size: clamp(46px, 12vw, 88px);
+        font-weight: 500;
+        line-height: 1;
+        letter-spacing: -2px;
+      }
+      header p {
+        font-size: 17px;
+        color: #bdbdb2;
+        max-width: 1000px;
+        margin-top: 14px;
+      }
+      .hero-btn {
+        display: block;
+        width: max-content;
+        margin-top: 22px;
+        background: var(--brand);
+        color: #1a1a19;
+        border: 0;
+        border-radius: 99px;
+        padding: 12px 22px;
+        font-weight: 600;
+        cursor: pointer;
+      }
+      .stats {
+        justify-content: flex-start !important;
+      }
+      .stats span {
+        background: rgba(255, 255, 255, 0.08);
+        color: #dcdcd2;
+      }
+      .bar {
+        margin-top: -26px;
+      }
+      .bar input[type="search"],
+      .bar select {
+        background: #262625;
+        border-radius: 99px;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+        padding: 14px 20px;
+      }
+      .chip {
+        border-radius: 99px;
+        color: var(--ink);
+      }
+      .chip.on {
+        background: var(--brand);
+        border-color: var(--brand);
+        color: #1a1a19;
+      }
+      .btn {
+        background: transparent;
+        border-radius: 99px;
+      }
+      .btn.pri {
+        background: var(--brand);
+        border-color: var(--brand);
+        color: #1a1a19;
+        font-weight: 600;
+      }
+      .own {
+        border-color: rgba(207, 220, 159, 0.45);
+      }
+      .card {
+        background: linear-gradient(180deg, #2b2b2a, #232322);
+        border-radius: 22px;
+        box-shadow: none;
+        padding: 18px;
+      }
+      .card h3 {
+        font-weight: 500;
+        font-size: 18px;
+      }
+      .price {
+        background: transparent;
+        color: var(--brand);
+        font-size: 19px;
+        font-weight: 600;
+        padding: 0;
+      }
+      .tag {
+        align-self: flex-start;
+        background: var(--brand);
+        color: #1a1a19;
+        padding: 2px 10px;
+        border-radius: 7px;
+        text-transform: none;
+        letter-spacing: 0;
+        font-size: 12px;
+      }
+      .ov {
+        backdrop-filter: blur(6px);
+      }
+      .dlg {
+        background: #262625;
+        border: 1px solid var(--line);
+        border-radius: 24px;
+      }
+      .dlg input,
+      .dlg select,
+      .dlg textarea {
+        background: #1a1a19;
+      }
+      header {
+        padding: 56px max(22px, calc(50% - 484px)) 76px;
+      }
+      header > * {
+        max-width: none;
+        margin-left: 0;
+        margin-right: 0;
+      }
+      header p {
+        max-width: 460px;
+      }
+      header::before {
+        background: repeating-linear-gradient(
+          118deg,
+          transparent 0 46px,
+          rgba(255, 255, 255, 0.035) 46px 88px
+        );
+      }
+      .bar {
+        position: relative;
+        z-index: 2;
+        margin-top: -28px;
+      }
+      .chips {
+        padding-top: 10px;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="app"></div>
+    <script id="data" type="application/json">
+      {
+        "pin": "",
+        "cats": ["Biscuit", "Candy", "Junkfoods", "Big Can", "Small Can"],
+        "items": [
+          { "n": "Combi", "p": 8, "c": "Biscuit" },
+          { "n": "Bingo", "p": 8, "c": "Biscuit" },
+          { "n": "Extreme", "p": 8, "c": "Biscuit" },
+          { "n": "Inipit", "p": 8, "c": "Biscuit" },
+          { "n": "Bravo", "p": 8, "c": "Biscuit" },
+          { "n": "Rebisco", "p": 8, "c": "Biscuit" },
+          { "n": "Fita", "p": 8, "c": "Biscuit" },
+          { "n": "Fudgee Bar", "p": 11, "c": "Biscuit" },
+          { "n": "Butter Coconut", "p": 10, "c": "Biscuit" },
+          { "n": "Hansel", "p": 8, "c": "Biscuit" },
+          { "n": "Marie", "p": 10, "c": "Biscuit" },
+          { "n": "Dowee Donut", "p": 12, "c": "Biscuit" },
+          { "n": "Whatta Tops", "p": 10, "c": "Biscuit" },
+          { "n": "Cheese Cake", "p": 10, "c": "Biscuit" },
+          { "n": "Calcheese", "p": 15, "c": "Biscuit" },
+          { "n": "Wafello", "p": 15, "c": "Biscuit" },
+          { "n": "Graham", "p": 55, "c": "Biscuit" },
+          { "n": "Pastillas", "p": 2, "c": "Candy" },
+          { "n": "Gummies", "p": 1, "c": "Candy" },
+          { "n": "Fruit Candy", "p": 6, "c": "Candy" },
+          { "n": "Juice Candy", "p": 3, "c": "Candy" },
+          { "n": "Lollipop (small)", "p": 3, "c": "Candy" },
+          { "n": "Lollipop (large)", "p": 5, "c": "Candy" },
+          { "n": "Mentos", "p": 1, "c": "Candy" },
+          { "n": "Maxx", "p": 2, "c": "Candy" },
+          { "n": "EC Lion", "p": 13, "c": "Junkfoods" },
+          { "n": "Cheese Ring", "p": 10, "c": "Junkfoods" },
+          { "n": "Super Crunch", "p": 13, "c": "Junkfoods" },
+          { "n": "XSakto", "p": 10, "c": "Junkfoods" },
+          { "n": "Cracklings", "p": 10, "c": "Junkfoods" },
+          { "n": "Patata", "p": 10, "c": "Junkfoods" },
+          { "n": "Moby", "p": 10, "c": "Junkfoods" },
+          { "n": "Oishi", "p": 10, "c": "Junkfoods" },
+          { "n": "Cheez on Chips", "p": 10, "c": "Junkfoods" },
+          { "n": "Fish Cracker", "p": 10, "c": "Junkfoods" },
+          { "n": "Pretzels", "p": 10, "c": "Junkfoods" },
+          { "n": "Dingdong", "p": 10, "c": "Junkfoods" },
+          { "n": "Hi-Ho", "p": 10, "c": "Junkfoods" },
+          { "n": "Happy", "p": 10, "c": "Junkfoods" },
+          { "n": "Fresca (Calderata)", "p": 35, "c": "Big Can" },
+          { "n": "Fresca (Afritada)", "p": 35, "c": "Big Can" },
+          { "n": "Fresca (Adobo)", "p": 38, "c": "Big Can" },
+          { "n": "Fresca (Flakes in oil)", "p": 38, "c": "Big Can" },
+          { "n": "Fresca (Mechado)", "p": 35, "c": "Big Can" },
+          { "n": "555 Tuna", "p": 38, "c": "Big Can" },
+          { "n": "Century Tuna", "p": 45, "c": "Big Can" },
+          { "n": "San Marino", "p": 45, "c": "Big Can" },
+          { "n": "Wow Ulam", "p": 28, "c": "Big Can" },
+          { "n": "Argentina Corned Beef", "p": 45, "c": "Big Can" },
+          { "n": "Argentina Beef Loaf", "p": 28, "c": "Big Can" },
+          { "n": "Lucky 7", "p": 28, "c": "Big Can" },
+          { "n": "Vinta", "p": 32, "c": "Big Can" },
+          { "n": "Nagoya", "p": 30, "c": "Big Can" },
+          { "n": "Mega", "p": 30, "c": "Big Can" },
+          { "n": "San Marino (small)", "p": 35, "c": "Small Can" },
+          { "n": "555 Tuna (small)", "p": 27, "c": "Small Can" }
+        ]
+      }
+    </script>
+    <script>
+      const $ = (s) => document.querySelector(s);
+      let S = JSON.parse($("#data").textContent);
+      S.items.forEach((i, k) => {
+        i.id = i.id || "p" + k;
+        i.d = i.d || "";
+      });
+      let q = "",
+        cat = "All",
+        sort = "name",
+        owner = false,
+        tt;
+      try {
+        owner = sessionStorage.getItem("own") === "1";
+      } catch (e) {}
+      const esc = (s) =>
+        String(s).replace(
+          /[&<>"']/g,
+          (c) =>
+            ({
+              "&": "&amp;",
+              "<": "&lt;",
+              ">": "&gt;",
+              '"': "&quot;",
+              "'": "&#39;",
+            })[c],
+        );
+      const peso = (n) =>
+        "₱" + Number(n).toLocaleString("en-PH", { maximumFractionDigits: 2 });
+      const hash = async (p) =>
+        [
+          ...new Uint8Array(
+            await crypto.subtle.digest(
+              "SHA-256",
+              new TextEncoder().encode("jacob" + p),
+            ),
+          ),
+        ]
+          .map((b) => b.toString(16).padStart(2, "0"))
+          .join("");
+      function toast(m) {
+        let t = $("#toast");
+        if (!t) {
+          t = document.createElement("div");
+          t.id = "toast";
+          t.className = "toast";
+          $("#app").append(t);
+        }
+        t.textContent = m;
+        t.hidden = false;
+        clearTimeout(tt);
+        tt = setTimeout(() => (t.hidden = true), 3500);
+      }
+      async function save() {
+        try {
+          const a = window.claude && (await claude.use("artifact"));
+          if (!a) {
+            toast("Saving isn’t available in this view.");
+            return;
+          }
+          const c = document.documentElement.cloneNode(true);
+          c.querySelector("#app").innerHTML = "";
+          c.querySelector("#data").textContent = JSON.stringify(S).replace(
+            /</g,
+            "\\u003c",
+          );
+          await a.publish("<!doctype html>\n" + c.outerHTML);
+        } catch (e) {
+          toast("Could not save: " + (e.message || e.code || "unknown error"));
+        }
+      }
+      function dlg(title, body, btns, mount) {
+        const o = document.createElement("div");
+        o.className = "ov";
+        o.innerHTML =
+          '<div class="dlg"><h2>' +
+          title +
+          '</h2><div class="b">' +
+          body +
+          '</div><div class="row"></div></div>';
+        const close = () => o.remove();
+        btns.forEach(([t, cls, fn]) => {
+          const b = document.createElement("button");
+          b.className = "btn " + cls;
+          b.textContent = t;
+          b.onclick = () => fn(o, close);
+          o.querySelector(".row").append(b);
+        });
+        $("#app").append(o);
+        mount && mount(o);
+        return o;
+      }
+      const ask = (t, msg, ok, fn) =>
+        dlg(t, "<p>" + msg + "</p>", [
+          ["Cancel", "", (o, c) => c()],
+          [
+            ok,
+            "pri",
+            (o, c) => {
+              c();
+              fn();
+            },
+          ],
+        ]);
+      function shell() {
+        $("#app").innerHTML =
+          '<header><h1>Jacob Store</h1><p>Snacks, candy and canned goods at friendly prices.</p><button class="hero-btn" onclick="document.getElementById(&quot;q&quot;).scrollIntoView({behavior:&quot;smooth&quot;,block:&quot;center&quot;})">Browse products ↗</button><div class="stats" id="stats"></div></header><div class="wrap"><div class="bar"><input id="q" type="search" placeholder="Search products…" aria-label="Search products"><select id="sort" aria-label="Sort"><option value="name">Name (A–Z)</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option></select></div><div class="chips" id="chips"></div><div id="own"></div><div class="grid" id="grid"></div><footer id="foot"></footer></div><div class="sheet" id="sheet"></div>';
+        $("#q").oninput = (e) => {
+          q = e.target.value;
+          list();
+        };
+        $("#sort").onchange = (e) => {
+          sort = e.target.value;
+          list();
+        };
+        $("#chips").onclick = (e) => {
+          const b = e.target.closest("[data-c]");
+          if (b) {
+            cat = b.dataset.c;
+            chips();
+            list();
+          }
+        };
+        $("#grid").onclick = (e) => {
+          const b = e.target.closest("[data-a]");
+          if (!b) return;
+          const it = S.items.find((i) => i.id === b.dataset.id);
+          b.dataset.a === "e" ? editor(it) : remove(it);
+        };
+        chips();
+        ownbar();
+        list();
+      }
+      function chips() {
+        const n = {};
+        S.items.forEach((i) => (n[i.c] = (n[i.c] || 0) + 1));
+        $("#chips").innerHTML = ["All", ...S.cats]
+          .map(
+            (c) =>
+              '<button class="chip' +
+              (c === cat ? " on" : "") +
+              '" data-c="' +
+              esc(c) +
+              '">' +
+              esc(c) +
+              "<b>" +
+              (c === "All" ? S.items.length : n[c] || 0) +
+              "</b></button>",
+          )
+          .join("");
+        const p = S.items.map((i) => i.p);
+        $("#stats").innerHTML =
+          "<span>" +
+          S.items.length +
+          " products</span><span>" +
+          S.cats.length +
+          " categories</span>" +
+          (p.length
+            ? "<span>" +
+              peso(Math.min(...p)) +
+              " – " +
+              peso(Math.max(...p)) +
+              "</span>"
+            : "");
+      }
+      function list() {
+        const k = q.trim().toLowerCase();
+        let r = S.items.filter(
+          (i) =>
+            (cat === "All" || i.c === cat) &&
+            (!k || (i.n + " " + i.d + " " + i.c).toLowerCase().includes(k)),
+        );
+        r.sort((a, b) =>
+          sort === "low"
+            ? a.p - b.p || a.n.localeCompare(b.n)
+            : sort === "high"
+              ? b.p - a.p || a.n.localeCompare(b.n)
+              : a.n.localeCompare(b.n),
+        );
+        $("#grid").innerHTML = r.length
+          ? r
+              .map(
+                (i) =>
+                  '<div class="card"><div class="top"><h3>' +
+                  esc(i.n) +
+                  '</h3><span class="price">' +
+                  peso(i.p) +
+                  '</span></div><span class="tag">' +
+                  esc(i.c) +
+                  "</span>" +
+                  (i.d ? '<p class="desc">' + esc(i.d) + "</p>" : "") +
+                  (owner
+                    ? '<div class="acts"><button class="btn sm" data-a="e" data-id="' +
+                      i.id +
+                      '">Edit</button><button class="btn sm del" data-a="d" data-id="' +
+                      i.id +
+                      '">Delete</button></div>'
+                    : "") +
+                  "</div>",
+              )
+              .join("")
+          : '<div class="empty" style="grid-column:1/-1">No products found.</div>';
+        $("#foot").textContent = r.length + " shown";
+      }
+      function ownbar() {
+        const o = $("#own");
+        if (!owner) {
+          o.innerHTML =
+            '<button class="btn" id="login">🔒 Owner login</button>';
+          $("#login").onclick = login;
+        } else {
+          o.className = "own";
+          o.innerHTML =
+            '<button class="btn pri" id="add">＋ Add product</button><button class="btn" id="cats">Categories</button><button class="btn" id="bk">Backup</button><button class="btn" id="rs">Restore</button><button class="btn" id="pr">🖨 Price list</button><button class="btn" id="pin">Change PIN</button><button class="btn" id="out">Log out</button>';
+          $("#add").onclick = () => editor();
+          $("#cats").onclick = manageCats;
+          $("#bk").onclick = backup;
+          $("#rs").onclick = restore;
+          $("#pin").onclick = () => setPin(true);
+          $("#out").onclick = () => {
+            owner = false;
+            try {
+              sessionStorage.removeItem("own");
+            } catch (e) {}
+            o.className = "";
+            ownbar();
+            list();
+          };
+        }
+        if (!owner) {
+          o.className = "";
+        }
+        if (!owner) {
+          o.insertAdjacentHTML(
+            "beforeend",
+            ' <button class="btn" id="pr">🖨 Price list</button>',
+          );
+        }
+        $("#pr").onclick = sheet;
+      }
+      function login() {
+        if (!S.pin) return setPin(false);
+        dlg(
+          "Owner login",
+          '<label>Enter your PIN</label><input id="pw" type="password" inputmode="numeric" autocomplete="off">',
+          [
+            ["Cancel", "", (o, c) => c()],
+            [
+              "Unlock",
+              "pri",
+              async (o, c) => {
+                if ((await hash(o.querySelector("#pw").value)) === S.pin) {
+                  c();
+                  unlock();
+                } else toast("Wrong PIN.");
+              },
+            ],
+          ],
+        );
+      }
+      function unlock() {
+        owner = true;
+        try {
+          sessionStorage.setItem("own", "1");
+        } catch (e) {}
+        ownbar();
+        list();
+      }
+      function setPin(change) {
+        dlg(
+          change ? "Change PIN" : "Create your owner PIN",
+          '<p>Use 4 or more digits. Visitors can look, but only you can change products.</p><label>New PIN</label><input id="p1" type="password" inputmode="numeric" autocomplete="off"><label>Repeat PIN</label><input id="p2" type="password" inputmode="numeric" autocomplete="off">',
+          [
+            ["Cancel", "", (o, c) => c()],
+            [
+              "Save PIN",
+              "pri",
+              async (o, c) => {
+                const a = o.querySelector("#p1").value;
+                if (!/^\d{4,}$/.test(a)) return toast("PIN must be 4+ digits.");
+                if (a !== o.querySelector("#p2").value)
+                  return toast("PINs don’t match.");
+                S.pin = await hash(a);
+                c();
+                if (!change) unlock();
+                await save();
+              },
+            ],
+          ],
+        );
+      }
+      function editor(it) {
+        const e = !!it,
+          cs = S.cats;
+        dlg(
+          e ? "Edit product" : "Add product",
+          '<label>Name</label><input id="n" value="' +
+            esc(e ? it.n : "") +
+            '"><label>Price (₱)</label><input id="p" type="number" min="0" step="0.5" inputmode="decimal" value="' +
+            (e ? it.p : "") +
+            '"><label>Category</label><select id="c">' +
+            cs
+              .map(
+                (c) =>
+                  "<option" +
+                  (e && it.c === c ? " selected" : "") +
+                  ">" +
+                  esc(c) +
+                  "</option>",
+              )
+              .join("") +
+            '</select><label>…or add a new category</label><input id="nc" placeholder="Leave empty to use the one above"><label>Short description</label><textarea id="d" rows="2">' +
+            esc(e ? it.d : "") +
+            '</textarea><button class="btn sm" id="ai" style="margin-top:6px">✨ Auto-write description</button>',
+          [
+            ["Cancel", "", (o, c) => c()],
+            [
+              "Save",
+              "pri",
+              async (o, c) => {
+                const n = o.querySelector("#n").value.trim(),
+                  p = parseFloat(o.querySelector("#p").value),
+                  nc = o.querySelector("#nc").value.trim();
+                if (!n) return toast("Please enter a name.");
+                if (!(p >= 0)) return toast("Please enter a valid price.");
+                const ct = nc || o.querySelector("#c").value;
+                if (!ct) return toast("Please add a category first.");
+                if (!S.cats.some((x) => x.toLowerCase() === ct.toLowerCase()))
+                  S.cats.push(ct);
+                const cc = S.cats.find(
+                    (x) => x.toLowerCase() === ct.toLowerCase(),
+                  ),
+                  d = o.querySelector("#d").value.trim();
+                if (e) Object.assign(it, { n, p, c: cc, d });
+                else S.items.push({ id: "p" + Date.now(), n, p, c: cc, d });
+                c();
+                await save();
+                chips();
+                list();
+              },
+            ],
+          ],
+          (o) => {
+            o.querySelector("#ai").onclick = async () => {
+              const n = o.querySelector("#n").value.trim();
+              if (!n) return toast("Enter the product name first.");
+              const ct =
+                  o.querySelector("#nc").value.trim() ||
+                  o.querySelector("#c").value,
+                b = o.querySelector("#ai");
+              try {
+                const sm = window.claude && (await claude.use("sample"));
+                if (!sm) return toast("Auto-write isn’t available here.");
+                b.disabled = true;
+                b.textContent = "Writing…";
+                const r = await sm(
+                  'Write one short, friendly product description (max 15 words, no quotes) for an item called "' +
+                    n +
+                    '" in the category "' +
+                    ct +
+                    '" sold at a small Philippine neighborhood store. Reply with only the description.',
+                  { modelTier: "quick", cache: false },
+                );
+                o.querySelector("#d").value = r.text
+                  .trim()
+                  .replace(/^"|"$/g, "");
+              } catch (x) {
+                if (x && x.code !== "not_granted")
+                  toast("Could not write a description.");
+              }
+              b.disabled = false;
+              b.textContent = "✨ Auto-write description";
+            };
+          },
+        );
+      }
+      function remove(it) {
+        ask(
+          "Delete product",
+          "Delete “" + esc(it.n) + "”? This can’t be undone.",
+          "Delete",
+          async () => {
+            S.items = S.items.filter((i) => i !== it);
+            await save();
+            chips();
+            list();
+          },
+        );
+      }
+      function manageCats() {
+        const o = dlg(
+          "Categories",
+          '<div id="cl"></div><label>Add a category</label><div class="crow"><input id="na"><button class="btn pri" id="ab">Add</button></div>',
+          [["Close", "", (o, c) => c()]],
+          (o) => {
+            const draw = () => {
+              o.querySelector("#cl").innerHTML = S.cats
+                .map(
+                  (c, k) =>
+                    '<div class="crow"><input data-k="' +
+                    k +
+                    '" value="' +
+                    esc(c) +
+                    '"><button class="btn" data-r="' +
+                    k +
+                    '">Rename</button><button class="btn del" data-x="' +
+                    k +
+                    '">Delete</button></div>',
+                )
+                .join("");
+            };
+            draw();
+            o.querySelector("#ab").onclick = async () => {
+              const v = o.querySelector("#na").value.trim();
+              if (!v) return;
+              if (S.cats.some((x) => x.toLowerCase() === v.toLowerCase()))
+                return toast("That category exists.");
+              S.cats.push(v);
+              o.querySelector("#na").value = "";
+              draw();
+              chips();
+              await save();
+            };
+            o.querySelector("#cl").onclick = async (e) => {
+              const r = e.target.dataset.r,
+                x = e.target.dataset.x;
+              if (r !== undefined) {
+                const nv = o
+                    .querySelector('input[data-k="' + r + '"]')
+                    .value.trim(),
+                  old = S.cats[r];
+                if (!nv || nv === old) return;
+                S.items.forEach((i) => {
+                  if (i.c === old) i.c = nv;
+                });
+                S.cats[r] = nv;
+                if (cat === old) cat = nv;
+                chips();
+                list();
+                await save();
+              }
+              if (x !== undefined) {
+                const old = S.cats[x],
+                  n = S.items.filter((i) => i.c === old).length,
+                  others = S.cats.filter((c) => c !== old);
+                if (!n) {
+                  S.cats.splice(x, 1);
+                  if (cat === old) cat = "All";
+                  draw();
+                  chips();
+                  list();
+                  return save();
+                }
+                dlg(
+                  "Delete “" + esc(old) + "”",
+                  "<p>It has " +
+                    n +
+                    ' product(s). What should happen to them?</p><select id="mv">' +
+                    others
+                      .map(
+                        (c) =>
+                          '<option value="m:' +
+                          esc(c) +
+                          '">Move to ' +
+                          esc(c) +
+                          "</option>",
+                      )
+                      .join("") +
+                    '<option value="x">Delete the products too</option></select>',
+                  [
+                    ["Cancel", "", (d, c) => c()],
+                    [
+                      "Delete category",
+                      "pri",
+                      async (d, c) => {
+                        const v = d.querySelector("#mv").value;
+                        if (v === "x")
+                          S.items = S.items.filter((i) => i.c !== old);
+                        else
+                          S.items.forEach((i) => {
+                            if (i.c === old) i.c = v.slice(2);
+                          });
+                        S.cats = S.cats.filter((z) => z !== old);
+                        if (cat === old) cat = "All";
+                        c();
+                        o.remove();
+                        await save();
+                        chips();
+                        list();
+                      },
+                    ],
+                  ],
+                );
+              }
+            };
+          },
+        );
+      }
+      async function backup() {
+        try {
+          const d = window.claude && (await claude.use("downloads"));
+          if (!d) return toast("Downloads aren’t available here.");
+          await d.save({
+            filename: "jacob-store-backup.json",
+            data: JSON.stringify({ cats: S.cats, items: S.items }, null, 1),
+          });
+          toast("Backup ready.");
+        } catch (e) {
+          if (e && e.code !== "cancelled") toast("Backup was not saved.");
+        }
+      }
+      function restore() {
+        const f = document.createElement("input");
+        f.type = "file";
+        f.accept = ".json,application/json";
+        f.onchange = async () => {
+          try {
+            const j = JSON.parse(await f.files[0].text());
+            if (!Array.isArray(j.cats) || !Array.isArray(j.items)) throw 0;
+            ask(
+              "Restore backup",
+              "This replaces your current " +
+                S.items.length +
+                " products with " +
+                j.items.length +
+                " from the file.",
+              "Restore",
+              async () => {
+                S.cats = j.cats.map(String);
+                S.items = j.items.map((i, k) => ({
+                  id: "p" + Date.now() + k,
+                  n: String(i.n),
+                  p: Number(i.p) || 0,
+                  c: String(i.c),
+                  d: String(i.d || ""),
+                }));
+                cat = "All";
+                await save();
+                chips();
+                list();
+              },
+            );
+          } catch (e) {
+            toast("That file isn’t a valid backup.");
+          }
+        };
+        f.click();
+      }
+      function sheet() {
+        const s = $("#sheet");
+        s.innerHTML =
+          '<h1>Jacob Store</h1><p style="text-align:center;margin:0">Price List</p>' +
+          S.cats
+            .map((c) => {
+              const r = S.items
+                .filter((i) => i.c === c)
+                .sort((a, b) => a.n.localeCompare(b.n));
+              return r.length
+                ? "<h2>" +
+                    esc(c) +
+                    "</h2>" +
+                    r
+                      .map(
+                        (i) =>
+                          '<div class="l"><span>' +
+                          esc(i.n) +
+                          "</span><b>" +
+                          peso(i.p) +
+                          "</b></div>",
+                      )
+                      .join("")
+                : "";
+            })
+            .join("") +
+          '<div class="noprint"><p>To print or save as a PDF, use <b>Export → PDF</b> in the artifact menu.</p><button class="btn" id="cl">Back to store</button></div>';
+        document.body.classList.add("sheeting");
+        scrollTo(0, 0);
+        $("#cl").onclick = () => document.body.classList.remove("sheeting");
+      }
+      shell();
+    </script>
+  </body>
+</html>
